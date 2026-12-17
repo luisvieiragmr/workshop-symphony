@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hello, Symphony! · Click counter</title>
+  <style>
+    :root {
+      --ink: #17213d;
+      --blue: #315bef;
+      font-family: "Avenir Next", system-ui, sans-serif;
+      color: var(--ink);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      place-items: center;
+      padding: 24px 18px;
+      background: radial-gradient(#eadab5 1px, transparent 1.4px) center / 22px 22px #fff5db;
+    }
+
+    main {
+      position: relative;
+      width: min(100%, 450px);
+      margin-top: 128px;
+      padding: 38px clamp(16px, 6vw, 36px) 36px;
+      text-align: center;
+      background: #fffefa;
+      border: 3px solid;
+      border-radius: 28px;
+      box-shadow: 6px 6px var(--ink);
+    }
+
+    .mascot {
+      position: absolute;
+      width: min(100%, 300px);
+      left: 50%;
+      top: -1.5px;
+      transform: translate(-50%, -82%);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(1.5rem, 7.3vw, 2.25rem);
+      font-weight: 800;
+      letter-spacing: -0.045em;
+      line-height: 1.2;
+    }
+
+    output {
+      display: block;
+      margin: 20px 0 32px;
+      color: #57617a;
+      font-size: 0.875rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    #value {
+      display: block;
+      font: 800 clamp(5.5rem, 27vw, 8rem)/1.1 system-ui, sans-serif;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+      letter-spacing: -0.05em;
+      overflow-wrap: anywhere;
+    }
+
+    .controls {
+      display: flex;
+      gap: 14px;
+    }
+
+    button {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4em;
+      padding: 0 8px;
+      min-height: 56px;
+      font: inherit;
+      font-size: clamp(1rem, 4vw, 1.125rem);
+      font-weight: 700;
+      color: var(--ink);
+      background: white;
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      box-shadow: 0 4px var(--ink);
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    #count {
+      flex: 1.5;
+      background: var(--blue);
+      color: white;
+    }
+
+    button:hover { filter: brightness(0.94); }
+    button:focus-visible { outline: 3px solid var(--blue); outline-offset: 6px; }
+    button:active { transform: translateY(3px); box-shadow: 0 1px var(--ink); }
+
+    @media (max-height: 570px) {
+      body { padding-block: 12px; }
+      main { margin-top: 90px; padding-block: 24px; }
+      .mascot { width: 210px; }
+      output { margin: 8px 0 16px; }
+      #value { font-size: 4.5rem; }
+    }
+
+    @media (max-height: 410px) {
+      main { margin-top: 0; }
+      .mascot { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <svg class="mascot" viewBox="0 0 300 156" aria-hidden="true"
+         fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <!-- Music notes and sparkles -->
+      <g fill="currentColor" stroke="none">
+        <path transform="rotate(-16 49 55)" d="M47 58V31q13 4 14 15l-9-5v21a8 6 -20 1 1-5-4Z"/>
+        <path transform="rotate(10 258 50)" d="M249 56V33l24-7v30a8 6 -20 1 1-5-5V36l-14 4v21a8 6 -20 1 1-5-5Z"/>
+      </g>
+      <path fill="#ffce46" stroke-width="2.5" d="M26 86q2 11 11 13-9 2-11 13-2-11-11-13 9-2 11-13Z
+        M268 88q2 9 10 11-8 2-10 11-2-9-10-11 8-2 10-11Z"/>
+
+      <!-- A little listener peeking over the card -->
+      <path fill="#ffce46" d="M73 93a77 77 0 0 1 154 0h-11a66 66 0 0 0-132 0Z"/>
+      <path fill="#719bff" d="M80 128V96a70 70 0 0 1 140 0v32Z"/>
+      <path stroke="#b3ceff" stroke-width="6" d="M106 57q9-12 25-16"/>
+      <g id="ear">
+        <rect x="61" y="77" width="31" height="41" rx="14" fill="#ffce46"/>
+        <rect x="78" y="72" width="16" height="50" rx="8" fill="#ffe895"/>
+      </g>
+      <use href="#ear" transform="translate(300 0) scale(-1 1)"/>
+      <g fill="currentColor" stroke="none">
+        <ellipse cx="124" cy="85" rx="6" ry="9"/>
+        <ellipse cx="176" cy="85" rx="6" ry="9"/>
+        <circle cx="126" cy="82" r="2" fill="white"/>
+        <circle cx="178" cy="82" r="2" fill="white"/>
+        <ellipse cx="113" cy="100" rx="9" ry="5" fill="#ffa8aa"/>
+        <ellipse cx="187" cy="100" rx="9" ry="5" fill="#ffa8aa"/>
+      </g>
+      <path d="M141 97q9 13 18 0" stroke-width="4"/>
+      <g id="paw">
+        <path fill="#85adff" d="M77 130c0-21 39-21 39 1 0 14-9 14-13 11-4 6-12 5-15 0-7 3-11-3-11-12Z"/>
+        <path d="M88 142v-7m15 7v-7"/>
+      </g>
+      <use href="#paw" transform="translate(300 0) scale(-1 1)"/>
+    </svg>
+
+    <h1>Hello, Symphony!</h1>
+    <output aria-live="polite" aria-atomic="true">
+      <span id="value">0</span>
+      <span id="unit">clicks</span>
+    </output>
+    <div class="controls">
+      <button type="button" id="count">
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 4v16M4 12h16" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        Count
+      </button>
+      <button type="button" id="reset">
+        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 4v6h6M3 10a9 9 0 1 1 2 8" fill="none" stroke="currentColor"
+                stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Reset
+      </button>
+    </div>
+  </main>
+  <script>
+    const value = document.getElementById('value');
+    const unit = document.getElementById('unit');
+    let count = 0;
+
+    function setCount(next) {
+      count = next;
+      value.textContent = count;
+      unit.textContent = count === 1 ? 'click' : 'clicks';
+    }
+
+    document.getElementById('count').addEventListener('click', () => setCount(count + 1));
+    document.getElementById('reset').addEventListener('click', () => setCount(0));
+  </script>
+</body>
+</html>
