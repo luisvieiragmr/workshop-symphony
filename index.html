@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f5f1">
+  <title>Little List — To-do</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <p class="eyebrow">A little space for what’s next</p>
+      <h1>Little List<span>.</span></h1>
+      <p class="intro">Get it out of your head. Pick it up whenever you’re ready.</p>
+    </header>
+    <form id="task-form" class="composer">
+      <label class="sr-only" for="new-task">Add a task</label>
+      <input id="new-task" autocomplete="off" placeholder="What would you like to do?" maxlength="240">
+      <button type="submit">Add task <span aria-hidden="true">↗</span></button>
+    </form>
+    <section aria-labelledby="list-heading">
+      <div class="list-heading"><h2 id="list-heading">Your list</h2><span id="count" class="count">0 tasks</span></div>
+      <ul id="tasks" aria-live="polite"></ul>
+      <p id="empty" class="empty">Your list is clear. Add a task to get started.</p>
+    </section>
+    <footer><span>Saved automatically in this browser.</span><span>Come back by opening this page again.</span></footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
