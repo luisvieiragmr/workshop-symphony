@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Word Counter</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #172033;
+      background: #f3f6fb;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      padding: 1.5rem;
+    }
+
+    main {
+      width: min(100%, 42rem);
+      padding: clamp(1.5rem, 5vw, 2.5rem);
+      background: #fff;
+      border: 1px solid #dce3ee;
+      border-radius: 1rem;
+      box-shadow: 0 1rem 2.5rem #182b4912;
+    }
+
+    h1 { margin: 0 0 1.5rem; font-size: 1.75rem; }
+    label { display: block; margin-bottom: 0.5rem; font-weight: 650; }
+
+    textarea {
+      display: block;
+      width: 100%;
+      min-height: 15rem;
+      padding: 0.9rem 1rem;
+      border: 1px solid #aebbd0;
+      border-radius: 0.6rem;
+      color: inherit;
+      font: inherit;
+      line-height: 1.5;
+      resize: vertical;
+    }
+
+    textarea:focus-visible, button:focus-visible {
+      outline: 3px solid #7aa7ff;
+      outline-offset: 2px;
+    }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    #word-count { margin: 0; font-variant-numeric: tabular-nums; }
+
+    button {
+      padding: 0.65rem 1rem;
+      border: 0;
+      border-radius: 0.5rem;
+      background: #2459c4;
+      color: #fff;
+      font: inherit;
+      font-weight: 650;
+      cursor: pointer;
+    }
+
+    button:hover { background: #1948a7; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Word Counter</h1>
+    <label for="text-input">Text</label>
+    <textarea id="text-input" aria-describedby="word-count"></textarea>
+    <div class="actions">
+      <p id="word-count" aria-live="polite">0 words</p>
+      <button id="clear-button" type="button">Clear</button>
+    </div>
+  </main>
+
+  <script>
+    const textInput = document.querySelector("#text-input");
+    const wordCount = document.querySelector("#word-count");
+    const clearButton = document.querySelector("#clear-button");
+
+    function updateWordCount() {
+      const trimmedText = textInput.value.trim();
+      const count = trimmedText ? trimmedText.split(/\s+/).length : 0;
+      wordCount.textContent = `${count} ${count === 1 ? "word" : "words"}`;
+    }
+
+    textInput.addEventListener("input", updateWordCount);
+    clearButton.addEventListener("click", () => {
+      textInput.value = "";
+      updateWordCount();
+      textInput.focus();
+    });
+  </script>
+</body>
+</html>
